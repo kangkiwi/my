@@ -66,9 +66,10 @@
           <h2 class="section-title">Introduce</h2>
           <p class="intro">
             AI를 활용해 <strong>바이오인포매틱스</strong> 분야에 집중하고 싶은 개발자 강선영입니다.<br />
-            건강검진·난임 시술 데이터 등 의료 데이터를 직접 전처리하고 분석하며,
+            건강검진·난임 시술 데이터와 암환자 유전체 변이 데이터 등 의료 데이터를 직접 전처리하고 분석하며,
             머신러닝·딥러닝 모델을 설계하고 평가하는 프로젝트를 진행해 왔습니다.<br />
-            FastAPI 기반 API로 모델을 서빙하는 것까지, 데이터에서 서비스까지 이어지는 흐름을 만드는 것을 목표로 합니다.
+            FastAPI 백엔드와 LLM 챗봇 RAG 검색을 직접 구현하고 평가하며,
+            데이터에서 서비스까지 이어지는 흐름을 만드는 것을 목표로 합니다.
           </p>
         </section>
 
@@ -136,10 +137,42 @@
               <div class="tags">
                 <span class="badge tag">FastAPI</span>
                 <span class="badge tag">Swagger</span>
+                <span class="badge tag">Tortoise ORM</span>
+                <span class="badge tag">SQLAlchemy</span>
+                <span class="badge tag">Alembic</span>
               </div>
               <ul>
-                <li>REST API, 비동기 처리</li>
+                <li>REST API, 비동기 처리, JWT 인증·권한</li>
                 <li>AI 모델 서빙 API 구현</li>
+                <li>웹 푸시(pywebpush) 복약 알림 스케줄러</li>
+              </ul>
+            </div>
+
+            <div class="skill-card">
+              <h3>LLM · RAG</h3>
+              <div class="tags">
+                <span class="badge tag">Claude API</span>
+                <span class="badge tag">ChromaDB</span>
+                <span class="badge tag">BM25</span>
+                <span class="badge tag">Kiwi</span>
+              </div>
+              <ul>
+                <li>BM25(바이그램/Kiwi) + 벡터 DB 하이브리드 검색</li>
+                <li>검색 평가셋 구축, Hit@k·MRR 비교</li>
+              </ul>
+            </div>
+
+            <div class="skill-card">
+              <h3>Infra · 협업</h3>
+              <div class="tags">
+                <span class="badge tag">Docker</span>
+                <span class="badge tag">Nginx</span>
+                <span class="badge tag">AWS EC2</span>
+                <span class="badge tag">Git / GitHub</span>
+              </div>
+              <ul>
+                <li>Docker Compose 기반 운영 배포</li>
+                <li>브랜치 → PR → 코드 리뷰 → Merge 협업</li>
               </ul>
             </div>
 
@@ -160,6 +193,75 @@
         <!-- Projects -->
         <section id="portfolio" class="block">
           <h2 class="section-title">Projects</h2>
+
+          <div class="project">
+            <div class="project-head">
+              <h3>PillyMate · 진료 기반 복약 안내 및 생활 습관 개선 가이드 자동 생성 서비스 (진행 중)</h3>
+              <span class="date">2026.11.16 ~ 2026.12.31</span>
+            </div>
+            <p class="role">백엔드 · 챗봇 담당</p>
+            <p class="desc">소아청소년과 진료 후 보호자가 처방전·약봉투 사진을 올리면 아이에게 맞춘 복약 안내와 생활습관 가이드를 만들어 주고, 복약 일정·기록을 관리하는 모바일 웹 서비스(PWA)</p>
+            <ul>
+              <li>백엔드 기본 구조: 공통 예외 처리, 인증 의존성·소유권 확인, CORS·헬스체크, 회원가입 항목 확장</li>
+              <li>복약 알림 웹 푸시: 구독 저장·테스트 발송 API, 매분 도는 자동 발송 스케줄러(중복 방지), 운영 https 배포</li>
+              <li>부보호자 초대: 초대 링크·1회용 PIN 인증(유효시간·5회 실패 잠금), 공유받은 아이 조회 권한</li>
+              <li>보호자 질문 챗봇: 응급 신호 판단, 질병관리청·식약처 원문 문단 RAG 검색·인용, 평가셋 기반 개선</li>
+              <li>RAG 검색 비교: BM25(바이그램/Kiwi), 벡터 DB(Chroma), 하이브리드, 리랭커(bge-reranker-v2-m3) 방법별 성능 비교</li>
+            </ul>
+            <div class="tags">
+              <span class="badge tag-sm">FastAPI</span>
+              <span class="badge tag-sm">Tortoise ORM</span>
+              <span class="badge tag-sm">MySQL</span>
+              <span class="badge tag-sm">Redis</span>
+              <span class="badge tag-sm">Docker</span>
+              <span class="badge tag-sm">AWS EC2</span>
+              <span class="badge tag-sm">Claude API</span>
+              <span class="badge tag-sm">ChromaDB</span>
+              <span class="badge tag-sm">React</span>
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="project-head">
+              <h3>암환자 유전체 데이터의 변이 정보를 활용한 암종 분류 AI 모델 개발 (DACON 해커톤)</h3>
+              <span class="date">2026.11.06 ~ 2026.11.13</span>
+            </div>
+            <p class="role">팀원 (4인)</p>
+            <p class="desc">환자 6,201명의 유전자 4,384개 변이 정보로 26개 암 아형을 예측하는 다중 분류 모델 (Macro F1, 최종 CV 0.4641 / LB 0.3792)</p>
+            <ul>
+              <li>로지스틱 회귀 강화: 변이 유무 이진화 피처, 규제값(C=0.1), class_weight='balanced'로 클래스 불균형 대응</li>
+              <li>XGBoost·로지스틱 회귀 확률 섞기 실험, 최종 모델(XGB 0.7 + LR 0.3) 구성</li>
+              <li>발표 자료 전체 구성·디자인·취합, 문제 정의·데이터·결론 파트 작성</li>
+            </ul>
+            <div class="tags">
+              <span class="badge tag-sm">Python</span>
+              <span class="badge tag-sm">pandas</span>
+              <span class="badge tag-sm">sklearn</span>
+              <span class="badge tag-sm">XGBoost</span>
+              <span class="badge tag-sm">LogisticRegression</span>
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="project-head">
+              <h3>흉부 X-Ray 폐렴 판독 모델을 활용한 '폐렴 환자 관리 백오피스' 구축</h3>
+              <span class="date">2026.10 ~ 2026.11.01</span>
+            </div>
+            <p class="role">백엔드 (5인 팀)</p>
+            <p class="desc">의료진이 환자와 진료기록을 관리하고, 흉부 X-Ray를 올리면 AI가 폐렴 여부를 예측해 주는 백오피스 서비스</p>
+            <ul>
+              <li>회원가입·Argon2 비밀번호 해싱, 권한 의존성(StaffUser, MedicalStaffUser), X-Ray 파일 공통 함수</li>
+              <li>진료기록 등록 API, AI 예측 결과 목록 API 구현</li>
+              <li>권한·보안 QA: 부서별 403 차단, XSS 방어, 이미지 외 파일 415, 차트 번호 중복 409 검증</li>
+            </ul>
+            <div class="tags">
+              <span class="badge tag-sm">FastAPI</span>
+              <span class="badge tag-sm">SQLAlchemy 2</span>
+              <span class="badge tag-sm">Alembic</span>
+              <span class="badge tag-sm">MySQL</span>
+              <span class="badge tag-sm">PyTorch</span>
+            </div>
+          </div>
 
           <div class="project">
             <div class="project-head">
@@ -244,8 +346,12 @@
         <section class="block">
           <h2 class="section-title">Education</h2>
           <dl class="timeline">
-            <dt>2026</dt>
-            <dd>오즈코딩스쿨 (AI · 웹 개발 과정 수강 중)</dd>
+            <dt>2026.07 ~</dt>
+            <dd>오즈코딩스쿨 AI 헬스케어 초격차 캠프 수강 중</dd>
+            <dt>2026 ~</dt>
+            <dd>KOBIC 교육센터 온라인 강의 수강 (대규모 유전체 분석 시작하기, 암 유전체 분석, eQTL)</dd>
+            <dt>2022.03 ~ 2026.02</dt>
+            <dd>용인대학교 생명과학과 졸업</dd>
           </dl>
         </section>
 
